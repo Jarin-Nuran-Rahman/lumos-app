@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos | Pastel OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --os-purple: #b5a8d5;
+            --os-lavender: #d8d2eb;
+            --os-blue: #c7e5f5;
+            --os-border: #9b8ec4;
+            --os-text: #7c6f9e;
+            --os-window-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: var(--os-lavender) url('bg-sky.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--os-text);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        /* Standard OS Window Style */
+        .os-window {
+            background: var(--os-window-bg);
+            border: 6px solid var(--os-purple);
+            border-radius: 28px;
+            box-shadow: 15px 15px 0px rgba(155, 142, 196, 0.4);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-width: 450px;
+            max-height: 90vh;
+            animation: fadeIn 0.3s ease-out;
+            backdrop-filter: blur(8px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .os-header {
+            background: var(--os-purple);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            border-bottom: 2px solid var(--os-border);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .os-title {
+            font-size: 8px;
+            text-transform: lowercase;
+            letter-spacing: 1px;
+        }
+
+        .os-controls-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .os-header-btn {
+            background: white;
+            border: 2px solid var(--os-border);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 6px;
+            color: var(--os-purple);
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 2px 2px 0px var(--os-border);
+            transition: all 0.1s;
+        }
+        .os-header-btn:hover { background: var(--os-blue); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px var(--os-border); }
+        .os-header-btn:active { transform: translate(1px, 1px); box-shadow: 0px 0px 0px var(--os-border); }
+
+        .os-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .os-control {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid white;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            cursor: default;
+            user-select: none;
+        }
+
+        .os-content {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Scrollbar */
+        .os-content::-webkit-scrollbar { width: 8px; }
+        .os-content::-webkit-scrollbar-track { background: var(--os-blue); border-radius: 0 0 10px 0; }
+        .os-content::-webkit-scrollbar-thumb { background: var(--os-purple); border: 2px solid var(--os-blue); border-radius: 4px; }
+
+        /* Form Elements */
+        .os-input {
+            background: white;
+            border: 3px solid var(--os-lavender);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 10px;
+            width: 100%;
+            outline: none;
+            color: var(--os-text);
+            margin-bottom: 12px;
+        }
+
+        .os-btn {
+            background: var(--os-lavender);
+            border: 3px solid var(--os-purple);
+            padding: 12px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 10px;
+            color: var(--os-text);
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 4px 4px 0px var(--os-purple);
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        .os-btn:hover { background: white; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--os-purple); }
+        .os-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--os-purple); }
+
+        .os-btn-small {
+            padding: 6px 10px;
+            font-size: 8px;
+            border-radius: 8px;
+            width: auto;
+        }
+
+        /* Sector Cards */
+        .sector-card {
+            background: rgba(255, 255, 255, 0.5);
+            border: 3px solid var(--os-lavender);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+        .sector-card:hover { border-color: var(--os-purple); background: white; }
+        .sector-card.active { border-color: var(--os-purple); background: var(--os-blue); }
+
+        .progress-container {
+            height: 12px;
+            background: white;
+            border: 2px solid var(--os-lavender);
+            border-radius: 6px;
+            flex: 1;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--os-purple);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Guardian Selection */
+        .guardian-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 24px;
+            width: 100%;
+        }
+        .guardian-card {
+            background: white;
+            border: 3px solid var(--os-lavender);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.1s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+        }
+        .guardian-card:hover { transform: scale(1.02); }
+        .guardian-card.selected { border-color: var(--os-purple); background: var(--os-blue); }
+
+        /* Loading Animation */
+        .loading-bar {
+            width: 100%;
+            height: 20px;
+            background: white;
+            border: 3px solid var(--os-purple);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loading-fill {
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--os-purple),
+                var(--os-purple) 10px,
+                var(--os-lavender) 10px,
+                var(--os-lavender) 20px
+            );
+            width: 0%;
+            animation: fillUp 2s linear forwards;
+        }
+        @keyframes fillUp {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border: 2px solid var(--os-lavender);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 8px;
+            cursor: pointer;
+        }
+        .task-item.done { opacity: 0.6; text-decoration: line-through; background: var(--os-blue); }
+
+        .icon-img { width: 24px; height: 24px; object-fit: contain; }
+
+        /* Scrollable List for items */
+        .items-list-container {
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script type="module">
+        const STORAGE_KEY = 'lumos_pastel_os_v2';
+        const STAT_TYPES = ['Health', 'Learning', 'Projects', 'Career', 'Practice'];
+        const GUARDIANS = [
+            { id: 'char1', name: 'Ducky', img: 'char1.jpg' },
+            { id: 'char2', name: 'Melody', img: 'char2.jpg' },
+            { id: 'char3', name: 'Ghosty', img: 'char3.jpg' },
+            { id: 'char4', name: 'Cinnabon', img: 'char4.jpg' }
+        ];
+
+        let state = {
+            view: 'onboarding', // onboarding | loading | home | detail | settings | reconfigure | inventory
+            obStep: 1,
+            selectedGuardian: 'char1',
+            activeStat: null,
+            profile: {
+                name: '',
+                guardianId: 'char1',
+                isOnboarded: false,
+                inventory: [], // Changed from string to array for checklist support
+                stats: STAT_TYPES.reduce((acc, s) => {
+                    acc[s] = { type: s, xp: 0, tasks: [], isActive: false, icon: `${s.toLowerCase()}.png` };
+                    return acc;
+                }, {})
+            }
+        };
+
+        function save() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.profile));
+        }
+
+        function load() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    state.profile = JSON.parse(saved);
+                    // Migration check: If inventory is a string, migrate it to an empty array for the new checklist format
+                    if (typeof state.profile.inventory === 'string') {
+                        state.profile.inventory = [];
+                    }
+                    state.view = state.profile.isOnboarded ? 'home' : 'onboarding';
+                } catch (e) {
+                    localStorage.removeItem(STORAGE_KEY);
+                }
+            }
+        }
+
+        window.setView = (v, extra = null) => {
+            state.view = v;
+            if (extra) state.activeStat = extra;
+            render();
+        };
+
+        window.obNext = () => {
+            if (state.obStep === 1) {
+                const name = document.getElementById('name-input')?.value.trim();
+                if (!name) return alert("Identify yourself.");
+                state.profile.name = name;
+                state.obStep = 2;
+            } else if (state.obStep === 2) {
+                state.profile.guardianId = state.selectedGuardian;
+                state.obStep = 3;
+            } else if (state.obStep === 3) {
+                const activeAny = Object.values(state.profile.stats).some(s => s.isActive);
+                if (!activeAny) return alert("Select at least one sector.");
+                state.view = 'loading';
+                setTimeout(() => {
+                    state.profile.isOnboarded = true;
+                    save();
+                    state.view = 'home';
+                    render();
+                }, 2500);
+            }
+            render();
+        };
+
+        window.handleRestart = () => {
+            if (confirm("Start over?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                window.location.reload();
+            }
+        };
+
+        window.toggleStat = (s) => {
+            state.profile.stats[s].isActive = !state.profile.stats[s].isActive;
+            save();
+            render();
+        };
+
+        window.addTask = (type) => {
+            const input = document.getElementById('task-input');
+            const text = input?.value.trim();
+            if (!text) return;
+            const s = state.profile.stats[type];
+            if (s.tasks.length >= 5) return alert("Maximum tasks reached.");
+            s.tasks.push({ id: Math.random().toString(36).substr(2,9), text, done: false });
+            save();
+            render();
+        };
+
+        window.toggleTask = (type, tid) => {
+            const s = state.profile.stats[type];
+            const t = s.tasks.find(x => x.id === tid);
+            if (!t) return;
+            t.done = !t.done;
+            s.xp += t.done ? 10 : -10;
+            if (s.xp < 0) s.xp = 0;
+            save();
+            render();
+        };
+
+        // Inventory Specific Functions
+        window.addInventoryItem = () => {
+            const input = document.getElementById('inventory-add-input');
+            const text = input?.value.trim();
+            if (!text) return;
+            state.profile.inventory.push({
+                id: Math.random().toString(36).substr(2,9),
+                text,
+                done: false
+            });
+            input.value = '';
+            save();
+            render();
+        };
+
+        window.toggleInventoryItem = (id) => {
+            const item = state.profile.inventory.find(i => i.id === id);
+            if (item) {
+                item.done = !item.done;
+                save();
+                render();
+            }
+        };
+
+        window.removeInventoryItem = (id) => {
+            state.profile.inventory = state.profile.inventory.filter(i => i.id !== id);
+            save();
+            render();
+        };
+
+        window.selectGuardian = (id) => {
+            state.selectedGuardian = id;
+            render();
+        };
+
+        function render() {
+            const app = document.getElementById('app');
+            let content = '';
+
+            const header = (title, showRestart = false) => `
+                <div class="os-header">
+                    <div class="os-title">${title}</div>
+                    <div class="os-controls-wrapper">
+                        ${showRestart ? `<button class="os-header-btn" onclick="handleRestart()">RESTART</button>` : ''}
+                        <div class="os-controls">
+                            <div class="os-control">_</div>
+                            <div class="os-control">□</div>
+                            <div class="os-control">×</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (state.view === 'onboarding') {
+                content = `
+                    <div class="os-window">
+                        ${header(state.obStep === 1 ? 'identity.exe' : state.obStep === 2 ? 'guardians.link' : 'sectors.init')}
+                        <div class="os-content space-y-6">
+                            ${state.obStep === 1 ? `
+                                <div class="text-center space-y-4">
+                                    <h2 class="text-[10px] uppercase">New Entry</h2>
+                                    <p class="text-[8px] opacity-60">What should we call you?</p>
+                                    <input id="name-input" type="text" class="os-input text-center" placeholder="[NAME]" value="${state.profile.name}">
+                                    <button class="os-btn" onclick="obNext()">Confirm</button>
+                                </div>
+                            ` : state.obStep === 2 ? `
+                                <div class="text-center space-y-4">
+                                    <h2 class="text-[10px] uppercase">Choose Guardian</h2>
+                                    <div class="guardian-grid">
+                                        ${GUARDIANS.map(g => `
+                                            <div class="guardian-card ${state.selectedGuardian === g.id ? 'selected' : ''}" onclick="window.selectGuardian('${g.id}')">
+                                               <div class="guardian-frame">
+                                                    <img src="${g.img}" class="guardian-img" alt="${g.name}">
+                                                </div>
+                                                <div class="text-[7px] uppercase">${g.name}</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                    <button class="os-btn" onclick="obNext()">Select</button>
+                                </div>
+                            ` : `
+                                <div class="text-center space-y-4">
+                                    <h2 class="text-[10px] uppercase">What are your goals?</h2>
+                                    <p class="text-[8px] opacity-60">Choose focus areas</p>
+                                    <div class="space-y-2">
+                                        ${STAT_TYPES.map(s => `
+                                            <div class="sector-card ${state.profile.stats[s].isActive ? 'active' : ''}" onclick="window.toggleStat('${s}')">
+                                                <img src="${s.toLowerCase()}.png" class="icon-img">
+                                                <span class="text-[8px] uppercase flex-1 text-left">${s}</span>
+                                                <span class="text-[7px]">${state.profile.stats[s].isActive ? '[ON]' : '[OFF]'}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                    <button class="os-btn" onclick="obNext()">Boot System</button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'loading') {
+                content = `
+                    <div class="os-window">
+                        ${header('loading_os...')}
+                        <div class="os-content text-center space-y-6">
+                            <h2 class="text-[10px] uppercase">Initializing...</h2>
+                            <p class="text-[8px] opacity-60">Connecting to Lumos Servers</p>
+                            <div class="loading-bar">
+                                <div class="loading-fill"></div>
+                            </div>
+                            <p class="text-[6px] animate-pulse">Syncing Guardian data...</p>
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'home') {
+                const active = Object.values(state.profile.stats).filter(s => s.isActive);
+                const g = GUARDIANS.find(x => x.id === state.profile.guardianId);
+                content = `
+                    <div class="os-window">
+                        ${header('dashboard.os', true)}
+                        <div class="os-content space-y-8">
+                            <div class="flex items-center gap-4 bg-white/40 p-3 rounded-xl border-2 border-os-lavender">
+                                <img src="${g.img}" class="w-16 h-16 object-cover rounded-lg border-2 border-os-purple">
+                                <div>
+                                    <h2 class="text-[10px] uppercase">${state.profile.name}</h2>
+                                    <p class="text-[7px] opacity-50 uppercase mt-1">Guardian: ${g.name}</p>
+                                </div>
+                                <div class="ml-auto flex gap-2">
+                                    <button class="os-btn os-btn-small" onclick="setView('inventory')">INVENTORY</button>
+                                    <button class="os-btn os-btn-small" onclick="setView('settings')">⚙</button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center border-b-2 border-os-lavender pb-2">
+                                    <h3 class="text-[8px] uppercase tracking-widest">Active Sectors</h3>
+                                    <button class="text-[7px] uppercase text-os-purple hover:underline" onclick="setView('reconfigure')">[Manage]</button>
+                                </div>
+                                ${active.map(s => {
+                                    const progress = s.tasks.length > 0 ? (s.tasks.filter(t => t.done).length / s.tasks.length) * 100 : 0;
+                                    return `
+                                        <div class="sector-card" onclick="setView('detail', '${s.type}')">
+                                            <img src="${s.icon}" class="icon-img">
+                                            <div class="flex-1">
+                                                <div class="flex justify-between items-center mb-1">
+                                                    <span class="text-[8px] uppercase">${s.type}</span>
+                                                    <span class="text-[7px] opacity-60">${s.xp} XP</span>
+                                                </div>
+                                                <div class="progress-container"><div class="progress-fill" style="width:${progress}%"></div></div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                                ${active.length === 0 ? `<p class="text-center py-10 opacity-30 text-[8px] uppercase">No sectors selected</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'inventory') {
+                content = `
+                    <div class="os-window">
+                        ${header('inventory.sys')}
+                        <div class="os-content space-y-6 flex flex-col h-full">
+                            <h2 class="text-[10px] uppercase text-center">Future Goals Cache</h2>
+                            <p class="text-[8px] text-center opacity-60">Dump secondary goals here to clear your mental buffer.</p>
+                            
+                            <div class="items-list-container space-y-2 flex-1">
+                                ${state.profile.inventory.map(item => `
+                                    <div class="task-item ${item.done ? 'done' : ''}" onclick="window.toggleInventoryItem('${item.id}')">
+                                        <div class="w-4 h-4 border-2 border-os-purple rounded flex items-center justify-center shrink-0">
+                                            ${item.done ? '✔' : ''}
+                                        </div>
+                                        <span class="flex-1 text-[8px]">${item.text}</span>
+                                        <button class="text-[10px] opacity-30 hover:opacity-100 hover:text-red-500 transition-all p-1" onclick="event.stopPropagation(); window.removeInventoryItem('${item.id}')">×</button>
+                                    </div>
+                                `).join('')}
+                                ${state.profile.inventory.length === 0 ? `<div class="text-center py-10 opacity-20 italic text-[7px] uppercase">Cache Empty...</div>` : ''}
+                            </div>
+
+                            <div class="pt-4 border-t-2 border-os-lavender">
+                                <input id="inventory-add-input" type="text" class="os-input" placeholder="New goal or idea...">
+                                <button class="os-btn" onclick="window.addInventoryItem()">Add to Cache</button>
+                            </div>
+                            
+                            <button class="os-btn-small opacity-50 hover:opacity-100 uppercase text-[8px] mt-2 block mx-auto" onclick="setView('home')">[ESC] BACK TO DESKTOP</button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'reconfigure') {
+                content = `
+                    <div class="os-window">
+                        ${header('reconfigure_sectors.cfg')}
+                        <div class="os-content space-y-6">
+                            <h2 class="text-[10px] uppercase text-center">Modify Focus</h2>
+                            <p class="text-[8px] text-center opacity-60">Enable/Disable sectors at will.</p>
+                            <div class="space-y-2">
+                                ${STAT_TYPES.map(s => `
+                                    <div class="sector-card ${state.profile.stats[s].isActive ? 'active' : ''}" onclick="window.toggleStat('${s}')">
+                                        <img src="${s.toLowerCase()}.png" class="icon-img">
+                                        <span class="text-[8px] uppercase flex-1 text-left">${s}</span>
+                                        <span class="text-[7px] font-bold">${state.profile.stats[s].isActive ? '[ON]' : '[OFF]'}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <button class="os-btn" onclick="setView('home')">Save & Return</button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'detail') {
+                const s = state.profile.stats[state.activeStat];
+                content = `
+                    <div class="os-window">
+                        ${header(`sector_${s.type.toLowerCase()}.exe`)}
+                        <div class="os-content space-y-6">
+                            <div class="flex items-center justify-between border-b-2 border-os-lavender pb-4">
+                                <div class="flex items-center gap-3">
+                                    <img src="${s.icon}" class="icon-img">
+                                    <h2 class="text-[10px] uppercase">${s.type}</h2>
+                                </div>
+                                <span class="text-[8px] opacity-50">XP: ${s.xp}</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h3 class="text-[7px] opacity-40 uppercase">Task Queue</h3>
+                                ${s.tasks.map(t => `
+                                    <div class="task-item ${t.done ? 'done' : ''}" onclick="window.toggleTask('${s.type}', '${t.id}')">
+                                        <div class="w-4 h-4 border-2 border-os-purple rounded flex items-center justify-center">
+                                            ${t.done ? '✔' : ''}
+                                        </div>
+                                        <span>${t.text}</span>
+                                    </div>
+                                `).join('')}
+                                ${s.tasks.length === 0 ? `<p class="text-center py-4 text-[7px] opacity-20 italic">No tasks listed...</p>` : ''}
+                            </div>
+
+                            ${s.tasks.length < 5 ? `
+                                <div class="pt-4 border-t-2 border-os-lavender">
+                                    <input id="task-input" type="text" class="os-input" placeholder="New objective...">
+                                    <button class="os-btn" onclick="window.addTask('${s.type}')">Add Task</button>
+                                </div>
+                            ` : ''}
+
+                            <button class="w-full text-[8px] uppercase opacity-40 hover:opacity-100 mt-4" onclick="setView('home')">[ESC] Back to Desktop</button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'settings') {
+                content = `
+                    <div class="os-window">
+                        ${header('settings.cfg')}
+                        <div class="os-content space-y-6 text-center">
+                            <h2 class="text-[10px] uppercase">System Configuration</h2>
+                            <p class="text-[7px] opacity-60">Manage your OS preferences</p>
+                            
+                            <div class="bg-white/40 p-4 rounded-xl space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[8px] uppercase">Identity</span>
+                                    <span class="text-[8px]">${state.profile.name}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[8px] uppercase">Guardian</span>
+                                    <span class="text-[8px]">${GUARDIANS.find(x => x.id === state.profile.guardianId).name}</span>
+                                </div>
+                            </div>
+
+                            <button class="os-btn" style="background-color: var(--os-lavender);" onclick="handleRestart()">Restart System</button>
+                            
+                            <button class="w-full text-[8px] uppercase opacity-40 hover:opacity-100 mt-4" onclick="setView('home')">[ESC] Return</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            app.innerHTML = content;
+        }
+
+        load();
+        render();
+    </script>
+</body>
+</html>
