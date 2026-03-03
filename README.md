@@ -1,20 +1,87 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Lumos
 
-# Run and deploy your AI Studio app
+Lumos is a desktop-first productivity system designed to help users build momentum through focused weekly execution.
 
-This contains everything you need to run your app locally.
+Core principle:
+The less you focus on, the more you grow.
 
-View your app in AI Studio: https://ai.studio/apps/drive/11Mri1tAfI50irbX3RuCtPRttgT_wvYzH
+---
 
-## Run Locally
+## Product Overview
 
-**Prerequisites:**  Node.js
+Lumos limits active focus areas and locks weekly commitments to reduce overthinking and task-switching.
 
+It prioritizes:
+- Weekly completion over daily streaks
+- Visual progress over analytics
+- Structure without pressure
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+---
+
+## Target User
+
+- Computer science students
+- Early-career professionals
+- Skill builders
+- Portfolio-focused individuals
+
+---
+
+## MVP Scope (V0.1)
+
+### Character System
+- 4 pre-designed pixel characters
+- Cosmetic selection during onboarding
+- Static display on Home Screen
+
+### Player Profile
+- User-defined name
+- Time-based greeting (morning, afternoon, evening, night)
+
+### Fixed Stats System
+
+Five predefined stats:
+- Health
+- Learning
+- Projects
+- Career
+- Practice
+
+Rules:
+- User may activate 1–5 stats
+- Stats are not renameable
+- Stats are not customizable
+
+### Tasks
+- Maximum 5 tasks per stat
+- Tasks locked for one week
+- +1 XP per completed task
+- +10 XP bonus for full weekly completion
+- No penalties for incomplete tasks
+
+### Inventory
+- Text-only storage for future goals and ideas
+- No XP impact
+
+---
+
+## Data Storage
+
+- Local device storage only
+- No authentication
+- No cloud sync
+
+---
+
+## Tech Stack
+
+- React
+- TypeScript
+- Vite
+
+---
+
+## Local Setup
+
+npm install  
+npm run dev
